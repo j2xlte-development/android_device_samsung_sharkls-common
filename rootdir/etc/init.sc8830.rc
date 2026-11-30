@@ -61,8 +61,6 @@ on fs
 on post-fs
     chown system system /productinfo
     chmod 0771 /productinfo
-    insmod /lib/modules/mali.ko
-    insmod /lib/modules/trout_fm.ko
 
 on post-fs-data
     copy /system/etc/bluetooth/bt_stack.conf /data/misc/bluedroid/bt_stack.conf
@@ -141,11 +139,23 @@ on early-boot
 
 
 on boot
-    chown system system /sys/module/mali/parameters/gpu_freq_cur
-    chown system system /sys/module/mali/parameters/gpu_freq_max_limit
-    chown system system /sys/module/mali/parameters/gpu_freq_min_limit
-    chown system system /sys/module/mali/parameters/gpu_freq_list
+    chown system system /sys/module/mali/parameters/gpu_cur_freq
+    chown system system /sys/module/mali/parameters/gpufreq_max_limit
+    chown system system /sys/module/mali/parameters/gpufreq_min_limit
+    chown system system /sys/module/mali/parameters/gpufreq_table
+    chown system system /sys/kernel/debug/mali0/memory_usage
+    chown system system /sys/power/gpufreq_min_limit
+    chown system system /sys/power/gpufreq_max_limit
+    chown system system /sys/power/gpufreq_table
+    chmod 0664 /sys/power/gpufreq_min_limit
+    chmod 0664 /sys/power/gpufreq_max_limit
     chown system system /sys/class/backlight/sprd_backlight/brightness
+    chown system system /sys/class/leds/smartglow/blink
+    chown system system /sys/class/leds/smartglow/animate
+    chown system system /sys/class/leds/smartglow/led_intensity
+    chmod 0664 /sys/class/leds/smartglow/blink
+    chmod 0664 /sys/class/leds/smartglow/animate
+    chmod 0664 /sys/class/leds/smartglow/led_intensity
     chown system system /sys/class/leds/red_bl/high_time
     chown system system /sys/class/leds/red_bl/low_time
     chown system system /sys/class/leds/red_bl/rising_time
@@ -174,6 +184,18 @@ on boot
     chown system system /sys/devices/system/cpu/cpu0/online
     chown system system /sys/devices/system/cpu/cpufreq/sprdemand/boostpulse
     chown system system /sys/devices/system/cpu/cpufreq/sprdemand/boost
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/io_is_busy
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/target_loads
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/boostpulse
+    chmod 0664 /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/interactive/io_is_busy
+    chmod 0664 /sys/devices/system/cpu/cpufreq/interactive/target_loads
+    chmod 0664 /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
+    chmod 0664 /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
+    chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/boostpulse
     chown system system /sys/devices/platform/scxx30-dmcfreq.0/devfreq/scxx30-dmcfreq.0/ondemand/set_freq
     chown system system /sys/devices/platform/scxx30-dmcfreq.0/devfreq/scxx30-dmcfreq.0/ondemand/set_enable
     chown system system /sys/devices/platform/scxx30-dmcfreq.0/devfreq/scxx30-dmcfreq.0/ondemand/set_enable
@@ -279,9 +301,10 @@ on property:ro.modem.w.count=3
     write /proc/sim/1 w
     write /proc/sim/2 w
 
-on property:sys.boot_completed=1
+on property:sys.boot_completed=1 && property:ro.config.ksm.support=true
     write /sys/kernel/mm/ksm/run   1
 
+on property:sys.boot_completed=1
 # set TCP buffer thresholds for each network type
     write /proc/sys/net/core/rmem_max 8388608
 

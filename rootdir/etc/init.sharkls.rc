@@ -1,4 +1,4 @@
-import /init.j3xnlte_base.rc
+import /init.sharkls_base.rc
 
 on boot
     #IPSec for VOLTE
