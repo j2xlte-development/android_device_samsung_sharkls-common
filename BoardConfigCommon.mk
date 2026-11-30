@@ -28,15 +28,10 @@ TARGET_BOOTLOADER_BOARD_NAME := SC9830I
 # Include path
 TARGET_SPECIFIC_HEADER_PATH := $(PLATFORM_PATH)/include
 
-TARGET_KERNEL_SOURCE := kernel/samsung/sharkls
+TARGET_KERNEL_SOURCE ?= kernel/samsung/sharkls
 TARGET_KERNEL_HAVE_EXFAT := true
-TARGET_KERNEL_HAVE_NTFS := true
-NEED_KERNEL_MODULE_ROOT := true
+TARGET_KERNEL_HAVE_NTFS := false
 
-# include SPRD_MODULES
--include $(PLATFORM_PATH)/modules.mk
-
-TARGET_KERNEL_MODULES := SPRD_MODULES
 TARGET_IGNORE_RO_BOOT_REVISION := true
 
 BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8
@@ -186,6 +181,7 @@ BOARD_AUDIO_OLD_MODEM := false
 
 # power
 BOARD_POWERHINT_HAL := interactive
+TARGET_POWERHAL_VARIANT := scx35
 
 # Charger
 BACKLIGHT_PATH := "/sys/class/backlight/panel/brightness"
@@ -218,8 +214,8 @@ WIFI_DRIVER_FW_PATH_PARAM   := "/data/misc/wifi/fwpath"
 WIFI_DRIVER_FW_PATH_STA     := "sta_mode"
 WIFI_DRIVER_FW_PATH_P2P     := "p2p_mode"
 WIFI_DRIVER_FW_PATH_AP      := "ap_mode"
-WIFI_DRIVER_MODULE_PATH     := "/system/lib/modules/sprdwl.ko"
-WIFI_DRIVER_MODULE_NAME     := "sprdwl"
+WIFI_DRIVER_MODULE_PATH     := "/system/lib/modules/sprdwl_ng.ko"
+WIFI_DRIVER_MODULE_NAME     := "sprdwl_ng"
 
 # FM
 BOARD_HAVE_SPRD_FM := true
