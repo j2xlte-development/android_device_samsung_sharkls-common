@@ -180,7 +180,7 @@ BUILD_WITH_ALSA_UTILS := false
 BOARD_AUDIO_OLD_MODEM := false
 
 # power
-BOARD_POWERHINT_HAL := interactive
+#BOARD_POWERHINT_HAL := interactive
 TARGET_POWERHAL_VARIANT := scx35
 
 # Charger
