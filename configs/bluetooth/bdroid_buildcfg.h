@@ -17,7 +17,7 @@
 #ifndef _BDROID_BUILDCFG_H
 #define _BDROID_BUILDCFG_H
 
-#define BTM_DEF_LOCAL_NAME   "Samsung Galaxy J3 (2016)"
+#define BTM_DEF_LOCAL_NAME   "Samsung Galaxy J2 (2016)"
 
 #define HCILP_INCLUDED TRUE
 #define BTM_WBS_INCLUDED TRUE
