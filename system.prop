@@ -1,12 +1,10 @@
 #
-# system.prop for j320fn
+# system.prop for sharkls
 #
 
 ro.lcd_min_brightness=0
 ro.lcd_brightness=162
 persist.sys.usb.config=mtp,adb
-
-ro.nfc.sec_hal=true
 
 ro.product_ship=true
 ro.chipname=SC9830I
@@ -19,7 +17,7 @@ ro.opengles.version=131072
 ro.product.hardware=SS_SHARKLS
 ro.product.modem.mode=GSM,EDGE,TD-SCDMA,WCDMA,TD-LTE,FDD-LTE
 
-debug.hwui.render_dirty_regions=false
+debug.hwui.render_dirty_regions=true
 
 persist.ttydev=ttyVUART0
 
@@ -101,10 +99,10 @@ ro.modem.wcn.id=1
 ro.modem.wcn.count=1
 camera.disable_zsl_mode=1
 ro.digital.fm.support=1
-ro.config.ksm.support=true
+ro.config.ksm.support=false
 
 #zram config
-ro.config.zram.support=true
+ro.config.zram.support=false
 ro.board_ram_size=high
 # SPRD: add low cost low memory @{
 ro.config.low_ram=false
@@ -171,4 +169,6 @@ ro.setupwizard.mode=OPTIONAL
 ro.com.google.gmsversion=7.1_r4
 ro.build.aapt.config.prefer=xhdpi
 ro.com.android.mobiledata=false
-ro.egl.destroy_after_detach=true
+
+# Enable layer triple buffering
+ro.sf.disable_triple_buffer=0
