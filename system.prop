@@ -102,7 +102,9 @@ ro.digital.fm.support=1
 ro.config.ksm.support=false
 
 #zram config
-ro.config.zram.support=false
+ro.config.zram.support=true
+ro.config.zram.compressor=lzo
+ro.config.zram.disksize=512M
 ro.board_ram_size=high
 # SPRD: add low cost low memory @{
 ro.config.low_ram=false

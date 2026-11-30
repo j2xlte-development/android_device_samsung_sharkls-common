@@ -21,3 +21,6 @@
 /devices/20200000.usb/usb*sde              auto                    auto    default     voldmanaged=UsbDriveE:auto
 /devices/20200000.usb/usb*sdf              auto                    auto    default     voldmanaged=UsbDriveF:auto
 
+# ZRAM
+/dev/block/zram0                           auto                    swap    defaults    notrim
+

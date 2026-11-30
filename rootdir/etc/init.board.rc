@@ -298,7 +298,11 @@ service swapon /sbin/sswap -s
     seclabel u:r:sswap:s0
     user root
     group root
+    disabled
     oneshot
+
+on property:vnswap.enabled=true
+    start swapon
 
 service compact_memory /sbin/bgcompact
     user root
