@@ -215,8 +215,8 @@ WIFI_DRIVER_FW_PATH_STA     := "sta_mode"
 WIFI_DRIVER_FW_PATH_P2P     := "p2p_mode"
 WIFI_DRIVER_FW_PATH_AP      := "ap_mode"
 NEED_KERNEL_MODULE_ROOT     := true
-WIFI_DRIVER_MODULE_PATH     := "/lib/modules/sprdwl_ng.ko"
-WIFI_DRIVER_MODULE_NAME     := "sprdwl_ng"
+WIFI_DRIVER_MODULE_PATH     := "/lib/modules/sprdwl.ko"
+WIFI_DRIVER_MODULE_NAME     := "sprdwl"
 
 # FM
 BOARD_HAVE_SPRD_FM := true
