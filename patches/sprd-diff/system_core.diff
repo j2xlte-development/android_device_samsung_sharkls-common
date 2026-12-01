@@ -66,7 +66,7 @@ index 949e139..58eac5f 100755
          {"verity_load_state",       {0,     0,    do_verity_load_state}},
          {"verity_update_state",     {0,     0,    do_verity_update_state}},
          {"wait",                    {1,     2,    do_wait}},
-+        {"pipe",                    {1,     2,    do_pipe}},
++        {"pipe",                    {2,     2,    do_pipe}},
          {"write",                   {2,     4,    do_write}},
      };
      return builtin_functions;
@@ -116,7 +116,7 @@ diff --git a/libion/ion.c b/libion/ion.c
 index d1984bd..a411c76 100644
 --- a/libion/ion.c
 +++ b/libion/ion.c
-@@ -31,6 +31,11 @@
+@@ -31,6 +31,15 @@
  #include <linux/ion.h>
  #include <ion/ion.h>
  
@@ -125,10 +125,14 @@ index d1984bd..a411c76 100644
 +#include <stdbool.h>
 +#include "ion_sprd.h"
 +
++#ifndef ION_IOC_INVALIDATE
++#define ION_IOC_INVALIDATE _IOWR(ION_IOC_MAGIC, 8, struct ion_fd_data)
++#endif
++
  int ion_open()
  {
      int fd = open("/dev/ion", O_RDWR);
-@@ -169,6 +174,16 @@ int ion_import(int fd, int share_fd, ion_user_handle_t *handle)
+@@ -169,6 +178,16 @@ int ion_import(int fd, int share_fd, ion_user_handle_t *handle)
      return ret;
  }
  
