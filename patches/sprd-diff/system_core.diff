@@ -134,12 +134,12 @@ index d1984bd..a411c76 100644
  
 +int ion_invalidate_fd(int fd, int handle_fd)
 +{
-+	struct ion_custom_data custom_data;
-+	if (handle_fd < 0)
-+		return -EINVAL;
-+	custom_data.cmd = ION_SPRD_CUSTOM_INVALIDATE;
-+	custom_data.arg = (unsigned long)handle_fd;
-+	return ioctl(fd, ION_IOC_CUSTOM, &custom_data);
++       struct ion_fd_data data = {
++               .fd = handle_fd,
++       };
++       if (handle_fd < 0)
++               return -EINVAL;
++       return ioctl(fd, ION_IOC_INVALIDATE, &data);
 +}
 +
  int ion_sync_fd(int fd, int handle_fd)
